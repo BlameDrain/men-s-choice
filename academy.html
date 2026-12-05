@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Академия барберов — MEN'S CHOICE | Обучение в Нижнем Новгороде</title>
+<meta name="description" content="Обучение профессии барбера в Нижнем Новгороде: курсы с нуля и повышение квалификации от мастеров MEN'S CHOICE.">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Шапка в общем стиле -->
+<header class="header" id="header">
+  <div class="header__strip container">
+    <span class="header__hours">Встречаем Вас ежедневно <b>10:00–21:00</b></span>
+    <span class="header__address">Нижний Новгород, ул. Коммуны, д. 35</span>
+  </div>
+  <div class="header__row container">
+    <a href="index.html#about" class="brand">
+      <span class="brand__mark">MC</span>
+      <span class="brand__name">MEN'S CHOICE</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="index.html#services">Услуги</a>
+      <a href="index.html#price">Прайс</a>
+      <a href="index.html#team">Наша команда</a>
+      <a href="index.html#certificates">Сертификаты</a>
+      <a href="index.html#work">Наш подход</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <a class="header__tel" href="tel:+79107993338">+7 (910) 799-33-38</a>
+  </div>
+</header>
+
+<main>
+  <section class="section section--dark" style="padding-top: calc(var(--header-h) + 60px); min-height: 80vh; display: flex; align-items: center;">
+    <div class="container container--narrow center">
+      <p class="eyebrow">ОБУЧЕНИЕ • СТАЖИРОВКА • ПРОФЕССИЯ</p>
+      <div class="section-head" style="justify-content: center; margin-block: 20px 24px;">
+        <h1 class="section-head__title" style="font-size: clamp(2.4rem, 6vw, 4.5rem);">
+          Академия барберов
+        </h1>
+      </div>
+      <p style="font-size: 1.15rem; color: #ddd8cd; max-width: 640px; margin: 0 auto 36px; line-height: 1.6;">
+        Страница находится в разработке. Скоро здесь будут опубликованы авторские курсы от старших мастеров MEN'S CHOICE: базовый курс «Барбер с нуля», повышение квалификации и отработка на моделях с трудоустройством.
+      </p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a class="btn btn--gold" href="index.html#contacts">Связаться с нами</a>
+        <a class="btn btn--ghost" href="index.html">← На главный сайт</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <div>© 2026 MEN'S CHOICE. Все права защищены.</div>
+    <div>г. Нижний Новгород, ул. Коммуны, д. 35</div>
+    <div><a href="index.html">Главная страница</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  burger.addEventListener('click', function () {
+    var open = nav.classList.toggle('nav--open');
+    burger.setAttribute('aria-expanded', open);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+/* ==========================================================================
+   MEN'S CHOICE - RESPONSIVE STYLES
+   Полная адаптивность: Desktop, Laptop, Tablet, Mobile
+   ========================================================================== */
+
+/* Large Tablets & Small Laptops (max-width: 1080px) */
+@media (max-width: 1080px) {
+  :root {
+    --container-padding: 20px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 340px 1fr;
+    gap: 36px;
+  }
+
+  .rule-3k-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card,
+  .master-card {
+    flex: 0 0 calc((100% - 24px) / 2); /* 2 cards visible */
+  }
+
+  .price-grid-wrapper {
+    gap: 24px;
+  }
+
+  .cert-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .reviews-interactive-grid {
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+  }
+
+  .atmosphere-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .gallery-item:nth-child(4) {
+    grid-column: span 1;
+  }
+
+  .contacts-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* Tablets (max-width: 920px) */
+@media (max-width: 920px) {
+  .header-topbar {
+    display: none; /* Убираем верхний мелкий бар на планшетах для экономии места */
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: rgba(12, 13, 15, 0.98);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 40px 30px;
+    gap: 24px;
+    transform: translateX(-100%);
+    transition: transform var(--transition-smooth);
+    overflow-y: auto;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .header-nav.active {
+    transform: translateX(0);
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .header-btn-book {
+    display: none; /* Переносим в мобильное меню или оставляем плавающий виджет */
+  }
+
+  .hero-section {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-emblem-card {
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-content-box {
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .hero-main-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-slogan-highlight {
+    border-left: none;
+    border-top: 2px solid var(--gold-primary);
+    padding-left: 0;
+    padding-top: 12px;
+  }
+
+  .price-grid-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-interactive-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .employee-gesture-card {
+    height: 380px;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+/* Mobile Phones (max-width: 640px) */
+@media (max-width: 640px) {
+  :root {
+    --container-padding: 16px;
+    --header-height-nav: 68px;
+  }
+
+  .service-card,
+  .master-card {
+    flex: 0 0 100%; /* 1 card visible */
+    min-width: 100%;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .hero-main-title {
+    font-size: 1.85rem;
+  }
+
+  .hero-logo-box {
+    width: 140px;
+    height: 140px;
+  }
+
+  .price-column-card {
+    padding: 24px 18px;
+  }
+
+  .price-item-name {
+    font-size: 0.92rem;
+    white-space: normal;
+  }
+
+  .price-item-dots {
+    display: none; /* На узких экранах аккуратнее без точек */
+  }
+
+  .price-item-main {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .price-cta-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px;
+  }
+
+  .cert-card-visual {
+    padding: 28px 20px;
+  }
+
+  .cert-preview-amount {
+    font-size: 2.4rem;
+  }
+
+  .cert-denominations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contacts-info-card,
+  .booking-form-card {
+    padding: 26px 18px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+
+  .gallery-item:nth-child(1) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .yandex-rating-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .floating-booking-widget {
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .floating-action-btn {
+    width: 60px;
+    height: 60px;
+  }
+
+  .floating-action-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .floating-btn-text {
+    font-size: 0.58rem;
+  }
+
+  .floating-widget-hint {
+    display: none;
+  }
+
+  .modal-dialog {
+    padding: 24px 18px;
+  }
+
+  .footer-bar {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
