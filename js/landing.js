@@ -5,6 +5,7 @@ function setMenu(open) {
   menu.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
   toggle.textContent = open ? 'Закрыть' : 'Меню';
+  toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 }
 toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
 menu.addEventListener('click', () => setMenu(false));
@@ -324,10 +325,10 @@ const contactZoom = document.querySelector('.contact-map-zoom');
 const contactZoomRange = contactZoom.querySelector('input');
 const contactZoomIn = contactZoom.querySelector('.contact-zoom-in');
 const contactZoomOut = contactZoom.querySelector('.contact-zoom-out');
-const contactMapUrl = new URL(contactMapFrame.src);
+const contactMapImage = contactMapFrame.querySelector('img');
 const minContactZoom = Number(contactZoomRange.min);
 const maxContactZoom = Number(contactZoomRange.max);
-contactZoomRange.value = contactMapUrl.searchParams.get('z');
+
 
 function updateContactZoomButtons() {
   const level = contactZoomRange.valueAsNumber;
@@ -336,14 +337,9 @@ function updateContactZoomButtons() {
 }
 
 function applyContactZoom() {
-  const level = contactZoomRange.value;
-  if (level !== contactMapUrl.searchParams.get('z')) {
-    contactMapUrl.searchParams.set('z', level);
-    contactMapFrame.src = contactMapUrl.href;
-  }
   updateContactZoomButtons();
+  contactMapImage.src = 'images/contact-map-' + contactZoomRange.value + '.jpg';
 }
-
 contactZoomIn.addEventListener('click', () => {
   contactZoomRange.stepUp();
   applyContactZoom();
@@ -356,3 +352,20 @@ contactZoomRange.addEventListener('input', updateContactZoomButtons);
 contactZoomRange.addEventListener('change', applyContactZoom);
 updateContactZoomButtons();
 contactZoom.hidden = false;
+
+if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  if (location.hash === '#contacts') {
+    const startUrl = new URL(location.href);
+    startUrl.hash = '';
+    history.replaceState(history.state, '', startUrl);
+  }
+  if (!location.hash) history.scrollRestoration = 'manual';
+  window.addEventListener('pageshow', () => {
+    if (!location.hash) {
+      window.scrollTo({top: 0, behavior: 'instant'});
+      return;
+    }
+    const target = document.getElementById(location.hash.slice(1));
+    target?.scrollIntoView({behavior: 'instant'});
+  }, {once: true});
+}
